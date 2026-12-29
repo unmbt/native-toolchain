@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "unmbt/native-toolchain"
 
 import {
@@ -7,6 +7,8 @@ import {
 
 // Values
 pub async fn discover(builder? : String) -> Toolchain
+
+pub async fn find_vcvars(arch? : String) -> String?
 
 // Errors
 
@@ -31,6 +33,7 @@ pub struct Toolchain {
   archiver : Tool?
   symbol_tool : Tool?
   sdk : String?
+  vcvars : String?
   diagnostics : Array[String]
 }
 pub fn Toolchain::is_usable(Self) -> Bool

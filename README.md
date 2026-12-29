@@ -33,10 +33,21 @@ match toolchain.compiler {
 ```
 
 `discover(builder~="auto")` selects `cl`/`link`/`lib`/`dumpbin` on Windows
-and `cc`/`ar`/`nm` on POSIX hosts. Set an explicit builder name when a project
-uses a non-default compiler. `Toolchain::is_usable` requires a compiler and
-linker and no diagnostics; the optional archiver, symbol tool, SDK, and tool
-paths remain available to callers that need to construct a native build.
+and `cc`/`ar`/`nm` on POSIX hosts. On Windows, when MSVC is not already on
+`PATH`, `discover` and `find_vcvars(arch~="x64")` probe `MOON_MSVC_VCVARS` /
+`VCVARS64`, `VCINSTALLDIR` / `VSINSTALLDIR`, `vswhere.exe`, and standard
+Visual Studio directories (plus the Windows 10/11 SDK) without hardcoded
+machine-specific paths. Set an explicit builder name when a project uses a
+non-default compiler. `Toolchain::is_usable` requires a compiler and linker
+and no diagnostics; the optional archiver, symbol tool, SDK, `vcvars`, and
+tool paths remain available to callers that need to construct a native build.
+
+CLI subcommands:
+
+```bash
+native-toolchain discover [builder]
+native-toolchain vcvars [x64|x86|arm64|all]
+```
 
 ## Supported targets
 

@@ -11,3 +11,15 @@ async test "discover runs with core async fs" {
   )
   assert_true(toolchain.host is Windows || toolchain.host is Posix)
 }
+
+///|
+async test "discover finds usable default native toolchain on dev host" {
+  let toolchain = @native-toolchain.discover()
+  assert_true(toolchain.is_usable())
+  if toolchain.host is Windows {
+    assert_true(toolchain.vcvars is Some(_))
+    assert_true(toolchain.compiler is Some(_))
+    assert_true(toolchain.linker is Some(_))
+    assert_true(toolchain.sdk is Some(_))
+  }
+}
