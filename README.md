@@ -51,8 +51,9 @@ native-toolchain vcvars [x64|x86|arm64|all]
 
 ## Supported targets
 
-The package targets native and is intended for host-side build and release
-tools. It does not embed a compiler or ship platform binaries.
+The library package targets `native` and `wasm` (including `moonx` `.mbtx`
+automation scripts) and is intended for host-side build and release tools. It
+does not embed a compiler or ship platform binaries.
 
 ## License
 
